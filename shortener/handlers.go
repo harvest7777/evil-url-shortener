@@ -1,4 +1,4 @@
-package main
+package shortener
 
 import (
 	"encoding/json"
@@ -18,7 +18,7 @@ type shortenResponse struct {
 	Code string `json:"code"`
 }
 
-func handleShorten(shortener *Shortener, metrics *observability.Metrics) http.HandlerFunc {
+func HandleShorten(shortener *Shortener, metrics *observability.Metrics) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var req shortenRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -42,7 +42,7 @@ func handleShorten(shortener *Shortener, metrics *observability.Metrics) http.Ha
 	}
 }
 
-func handleRedirect(shortener *Shortener, metrics *observability.Metrics) http.HandlerFunc {
+func HandleRedirect(shortener *Shortener, metrics *observability.Metrics) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		originalURL, err := shortener.OriginalURL(r.Context(), r.PathValue("code"))
 		if errors.Is(err, pgx.ErrNoRows) {

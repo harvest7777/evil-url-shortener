@@ -1,4 +1,4 @@
-package main
+package shortener
 
 import (
 	"net/http/httptest"
@@ -11,7 +11,7 @@ import (
 
 func TestMetricsCountsConcurrentClientErrors(t *testing.T) {
 	metrics := &observability.Metrics{}
-	shorten := handleShorten(&Shortener{}, metrics)
+	shorten := HandleShorten(&Shortener{}, metrics)
 
 	var wg sync.WaitGroup
 	for range 1000 {

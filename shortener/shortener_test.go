@@ -1,4 +1,4 @@
-package main
+package shortener
 
 import (
 	"os"
@@ -19,7 +19,7 @@ func BenchmarkShorten(b *testing.B) {
 	}
 	defer db.Close()
 
-	shortener := &Shortener{db: db}
+	shortener := New(db)
 
 	for b.Loop() {
 		if _, err := shortener.Shorten(b.Context(), "https://example.com"); err != nil {
