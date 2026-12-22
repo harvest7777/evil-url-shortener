@@ -1,4 +1,4 @@
-package main
+package observability
 
 import (
 	"fmt"
@@ -28,7 +28,7 @@ func (h *Histogram) Observe(duration time.Duration) {
 	h.overLimitCount.Add(1)
 }
 
-func timed(histogram *Histogram, next http.HandlerFunc) http.HandlerFunc {
+func Timed(histogram *Histogram, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		next(w, r)

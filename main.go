@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/harvest7777/evil-url-shortener/observability"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -20,15 +21,15 @@ func main() {
 	}
 
 	shortener := &Shortener{db: db}
-	metrics := &Metrics{}
+	metrics := &observability.Metrics{}
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "hello world")
 	})
-	mux.HandleFunc("POST /shorten", timed(&metrics.shortenDuration, handleShorten(shortener, metrics)))
-	mux.HandleFunc("GET /{code}", timed(&metrics.redirectDuration, handleRedirect(shortener, metrics)))
-	mux.HandleFunc("GET /metrics", handleMetrics(metrics))
+	mux.HandleFunc("POST /shorten", observability.Timed(&metrics.ShortenDuration, handleShorten(shortener, metrics)))
+	mux.HandleFunc("GET /{code}", observability.Timed(&metrics.RedirectDuration, handleRedirect(shortener, metrics)))
+	mux.HandleFunc("GET /metrics", observability.HandleMetrics(metrics))
 
 	addr := ":" + port
 	log.Printf("listening on %s", addr)
