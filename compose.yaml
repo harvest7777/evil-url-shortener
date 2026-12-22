@@ -2,10 +2,10 @@ services:
   app:
     build: .
     environment:
-      PORT: ${PORT:?PORT must be set}
+      PORT: 8080
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?sslmode=disable
     ports:
-      - "${PORT}:${PORT}"
+      - "127.0.0.1:${PORT:?PORT must be set}:8080"
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -38,5 +38,14 @@ services:
       timeout: 3s
       retries: 15
 
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - promdata:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:?PROMETHEUS_PORT must be set}:9090"
+
 volumes:
   pgdata:
+  promdata:
