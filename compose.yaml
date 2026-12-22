@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: ${PORT:?PORT must be set}
+    ports:
+      - "${PORT}:${PORT}"
