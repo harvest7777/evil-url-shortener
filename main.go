@@ -19,11 +19,14 @@ func main() {
 		log.Fatal(err)
 	}
 
+	metrics := &Metrics{}
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "hello world")
 	})
-	mux.HandleFunc("POST /shorten", handleShorten(&Shortener{db: db}))
+	mux.HandleFunc("POST /shorten", handleShorten(&Shortener{db: db}, metrics))
+	mux.HandleFunc("GET /metrics", handleMetrics(metrics))
 
 	addr := ":" + port
 	log.Printf("listening on %s", addr)
