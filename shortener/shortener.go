@@ -1,4 +1,4 @@
-package main
+package shortener
 
 import (
 	"context"
@@ -8,6 +8,10 @@ import (
 
 type Shortener struct {
 	db *pgxpool.Pool
+}
+
+func New(db *pgxpool.Pool) *Shortener {
+	return &Shortener{db: db}
 }
 
 func (s *Shortener) Shorten(ctx context.Context, originalURL string) (string, error) {

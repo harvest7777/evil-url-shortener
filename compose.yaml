@@ -50,7 +50,7 @@ services:
   prometheus:
     image: prom/prometheus:v3.17.0
     volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml
       - promdata:/prometheus
     ports:
       - "127.0.0.1:${PROMETHEUS_PORT:?PROMETHEUS_PORT must be set}:9090"
