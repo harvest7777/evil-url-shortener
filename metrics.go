@@ -14,6 +14,9 @@ type Metrics struct {
 	redirectSuccesses    atomic.Int64
 	redirectNotFound     atomic.Int64
 	redirectServerErrors atomic.Int64
+
+	shortenDuration  Histogram
+	redirectDuration Histogram
 }
 
 func handleMetrics(metrics *Metrics) http.HandlerFunc {
@@ -25,6 +28,8 @@ func handleMetrics(metrics *Metrics) http.HandlerFunc {
 		writeCounter(w, "redirect_successes_total", metrics.redirectSuccesses.Load())
 		writeCounter(w, "redirect_not_found_total", metrics.redirectNotFound.Load())
 		writeCounter(w, "redirect_server_errors_total", metrics.redirectServerErrors.Load())
+		writeHistogram(w, "shorten_duration_seconds", &metrics.shortenDuration)
+		writeHistogram(w, "redirect_duration_seconds", &metrics.redirectDuration)
 	}
 }
 
