@@ -26,8 +26,8 @@ func main() {
 	mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "hello world")
 	})
-	mux.HandleFunc("POST /shorten", handleShorten(shortener, metrics))
-	mux.HandleFunc("GET /{code}", handleRedirect(shortener, metrics))
+	mux.HandleFunc("POST /shorten", timed(&metrics.shortenDuration, handleShorten(shortener, metrics)))
+	mux.HandleFunc("GET /{code}", timed(&metrics.redirectDuration, handleRedirect(shortener, metrics)))
 	mux.HandleFunc("GET /metrics", handleMetrics(metrics))
 
 	addr := ":" + port
