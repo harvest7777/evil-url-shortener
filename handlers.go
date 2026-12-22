@@ -2,8 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"log"
 	"net/http"
+
+	"github.com/jackc/pgx/v5"
 )
 
 type shortenRequest struct {
@@ -35,5 +38,25 @@ func handleShorten(shortener *Shortener, metrics *Metrics) http.HandlerFunc {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusCreated)
 		json.NewEncoder(w).Encode(shortenResponse{Code: code})
+	}
+}
+
+func handleRedirect(shortener *Shortener, metrics *Metrics) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		originalURL, err := shortener.OriginalURL(r.Context(), r.PathValue("code"))
+		if errors.Is(err, pgx.ErrNoRows) {
+			metrics.redirectNotFound.Add(1)
+			http.Error(w, "no such link", http.StatusNotFound)
+			return
+		}
+		if err != nil {
+			metrics.redirectServerErrors.Add(1)
+			log.Printf("redirect: %v", err)
+			http.Error(w, "could not look up link", http.StatusInternalServerError)
+			return
+		}
+
+		metrics.redirectSuccesses.Add(1)
+		http.Redirect(w, r, originalURL, http.StatusFound)
 	}
 }
