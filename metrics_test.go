@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestMetricsCountsConcurrentFailures(t *testing.T) {
+func TestMetricsCountsConcurrentClientErrors(t *testing.T) {
 	metrics := &Metrics{}
 	shorten := handleShorten(&Shortener{}, metrics)
 
@@ -23,7 +23,7 @@ func TestMetricsCountsConcurrentFailures(t *testing.T) {
 	response := httptest.NewRecorder()
 	handleMetrics(metrics)(response, httptest.NewRequest("GET", "/metrics", nil))
 
-	for _, want := range []string{"shorten_successes_total 0\n", "shorten_failures_total 1000\n"} {
+	for _, want := range []string{"shorten_successes_total 0\n", "shorten_client_errors_total 1000\n", "shorten_server_errors_total 0\n"} {
 		if !strings.Contains(response.Body.String(), want) {
 			t.Errorf("missing %q in:\n%s", want, response.Body)
 		}

@@ -18,14 +18,14 @@ func handleShorten(shortener *Shortener, metrics *Metrics) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var req shortenRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			metrics.shortenFailures.Add(1)
+			metrics.shortenClientErrors.Add(1)
 			http.Error(w, "invalid JSON", http.StatusBadRequest)
 			return
 		}
 
 		code, err := shortener.Shorten(r.Context(), req.URL)
 		if err != nil {
-			metrics.shortenFailures.Add(1)
+			metrics.shortenServerErrors.Add(1)
 			log.Printf("shorten: %v", err)
 			http.Error(w, "could not shorten URL", http.StatusInternalServerError)
 			return
