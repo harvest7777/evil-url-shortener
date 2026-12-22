@@ -7,15 +7,24 @@ import (
 )
 
 type Metrics struct {
-	shortenSuccesses atomic.Int64
-	shortenFailures  atomic.Int64
+	shortenSuccesses    atomic.Int64
+	shortenClientErrors atomic.Int64
+	shortenServerErrors atomic.Int64
+
+	redirectSuccesses    atomic.Int64
+	redirectNotFound     atomic.Int64
+	redirectServerErrors atomic.Int64
 }
 
 func handleMetrics(metrics *Metrics) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; version=0.0.4")
 		writeCounter(w, "shorten_successes_total", metrics.shortenSuccesses.Load())
-		writeCounter(w, "shorten_failures_total", metrics.shortenFailures.Load())
+		writeCounter(w, "shorten_client_errors_total", metrics.shortenClientErrors.Load())
+		writeCounter(w, "shorten_server_errors_total", metrics.shortenServerErrors.Load())
+		writeCounter(w, "redirect_successes_total", metrics.redirectSuccesses.Load())
+		writeCounter(w, "redirect_not_found_total", metrics.redirectNotFound.Load())
+		writeCounter(w, "redirect_server_errors_total", metrics.redirectServerErrors.Load())
 	}
 }
 
