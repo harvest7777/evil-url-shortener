@@ -1,0 +1,5 @@
+apiVersion: 1
+providers:
+  - name: url-shortener
+    options:
+      path: /etc/grafana/dashboards
