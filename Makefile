@@ -1,6 +1,6 @@
 KUBECTL := kubectl --context orbstack
 
-.PHONY: up down forward links argocd-password
+.PHONY: up down forward links
 
 up: .env
 	$(KUBECTL) apply --server-side --force-conflicts -k argocd
@@ -32,11 +32,7 @@ links:
 	@echo "Prometheus targets  http://localhost:9090/targets"
 	@echo "Postgres            localhost:5433"
 	@echo "Argo CD             http://localhost:8081"
-	@echo "                    user admin, password from: make argocd-password"
-
-argocd-password:
-	@$(KUBECTL) get secret argocd-initial-admin-secret -n argocd -o jsonpath='{.data.password}' | base64 -d
-	@echo
+	@echo "                    user admin, password admin"
 
 .env:
 	cp .env.example .env
