@@ -12,3 +12,11 @@ patches:
         name: argocd-cmd-params-cm
       data:
         server.insecure: "true"
+  - patch: |
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: argocd-secret
+      stringData:
+        admin.password: $2a$10$P/RwgNpiOW6MVZVzk2kVsOLK5zWw4O0tTw8z3zxFMAK1wE2jjXuxi
+        admin.passwordMtime: "2026-12-29T00:00:00Z"
