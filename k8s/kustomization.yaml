@@ -12,4 +12,4 @@ resources:
   - grafana.yaml
 images:
   - name: ghcr.io/harvest7777/evil-url-shortener
-    newTag: "none"
+    newTag: "85922af"
