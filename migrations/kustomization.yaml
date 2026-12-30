@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+configMapGenerator:
+  - name: migrations
+    files:
+      - 000001_init.up.sql
+      - 000002_create_links.up.sql
